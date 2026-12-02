@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" class="game-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Catch the Ant – Cosimo Miccoli</title>
+  <meta name="description" content="A small game: catch the ant that walks around cosimomiccoli.com.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cosimo Miccoli">
+  <meta property="og:title" content="Catch the Ant – Cosimo Miccoli">
+  <meta property="og:description" content="A small game: catch the ant that walks around cosimomiccoli.com.">
+  <meta property="og:image" content="https://www.cosimomiccoli.com/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+  <script>(function(d){d.classList.add("js");try{var n=performance.getEntriesByType("navigation")[0],r=document.referrer;if(n&&n.type!=="reload"&&r&&new URL(r).origin===location.origin)d.classList.add("is-internal")}catch(e){}})(document.documentElement)</script>
+  <link rel="stylesheet" href="assets/css/home.css?v=36">
+</head>
+<body data-ant-game>
+
+  <a class="game-home" href="index.html">&larr; Back to home</a>
+
+  <main class="game" data-game>
+    <div class="game-intro" data-game-intro>
+      <h1 class="game-title">Catch the Ant</h1>
+      <p>As many as you can in 30 seconds.<br>Every one runs a little faster than the last.</p>
+      <button class="game-start" type="button" data-game-start>Start</button>
+    </div>
+    <div class="game-end" data-game-end hidden>
+      <p class="game-result" data-game-result></p>
+      <button class="game-start" type="button" data-game-again>Play again</button>
+    </div>
+    <div class="game-bar" aria-live="polite">
+      <span>Caught <b data-game-score>0</b></span>
+      <span>Time <b data-game-time>0:30</b></span>
+      <span>Best <b data-game-best>0</b></span>
+    </div>
+  </main>
+
+  <script src="assets/js/ant.js?v=4"></script>
+  <script src="assets/js/game.js?v=2"></script>
+</body>
+</html>
