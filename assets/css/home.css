@@ -1,0 +1,1080 @@
+/* ==========================================================================
+   Cosimo Miccoli — new homepage
+   Built from Figma "Page 3": frames "Landing Page" and "Homepage" (1440px)
+   ========================================================================== */
+
+:root {
+  --black: #000;
+  --white: #fff;
+  --grey: #d9d9d9;               /* Neutral / Placeholder Gray */
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.76, 0, .24, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--sans);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.042;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { font: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ==========================================================================
+   Landing — black screen, "design as a cultural language" in the middle
+   ========================================================================== */
+
+.landing {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--black);
+  color: var(--grey);
+  cursor: pointer;
+}
+
+.landing-text { white-space: nowrap; }
+
+/* Leaving: the black screen scrolls up and the works rise with it,
+   as if the page itself were being scrolled */
+.landing.is-leaving {
+  transform: translateY(-100%);
+  transition: transform 1.5s var(--ease-scroll);
+}
+
+:root { --ease-scroll: cubic-bezier(.65, 0, .25, 1); }
+
+.works, .site-footer { transition: transform 1.5s var(--ease-scroll); }
+.is-intro .works,
+.is-intro .site-footer { transform: translateY(35vh); }
+
+/* Works already on screen when the black lifts: no separate reveal */
+.js [data-reveal].is-instant,
+.js [data-reveal].is-instant .media { transition: none; }
+
+.landing.is-gone { display: none; }
+
+/* ==========================================================================
+   Header — four black blocks (name, motto, clock, menu)
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 18px;
+  left: 22px;
+  right: 20px;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 267fr 267fr 266fr 550fr;
+  column-gap: 16px;
+  align-items: start;
+  color: var(--white);
+}
+
+.block {
+  background: var(--black);
+  padding: 9px 14px 10px;
+  white-space: nowrap;
+}
+
+.block--name {
+  height: 67px;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 12px;
+  white-space: pre;
+}
+
+.block--clock {
+  padding-left: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Menu: label on the left, a plus on the right; opens downwards */
+.block--menu { padding: 0; }
+
+.menu-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 34px;
+  padding: 0 19px 0 15px;
+  text-align: left;
+}
+
+/* about the height of the capitals, strokes as thick as the letters */
+.menu-plus {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  transition: transform .5s var(--ease);
+}
+
+.menu-plus::before,
+.menu-plus::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+
+.menu-plus::before { left: 0; right: 0; top: calc(50% - .8px); height: 1.6px; }
+.menu-plus::after  { top: 0; bottom: 0; left: calc(50% - .8px); width: 1.6px; }
+
+.is-menu-open .menu-plus { transform: rotate(45deg); }
+
+.menu-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .6s var(--ease);
+}
+
+.is-menu-open .menu-panel { grid-template-rows: 1fr; }
+
+.menu-panel > div { overflow: hidden; }
+
+.menu-list {
+  list-style: none;
+  padding: 8px 15px 12px;
+  /* same size and weight as the rest of the header */
+  font: inherit;
+}
+
+.menu-list li {
+  padding: 3px 0;
+  opacity: 0;
+  transform: translateY(.5em);
+  transition: opacity .4s, transform .6s var(--ease-out);
+}
+
+.is-menu-open .menu-list li { opacity: 1; transform: none; }
+.is-menu-open .menu-list li:nth-child(2) { transition-delay: .05s; }
+.is-menu-open .menu-list li:nth-child(3) { transition-delay: .1s; }
+.is-menu-open .menu-list li:nth-child(4) { transition-delay: .15s; }
+.is-menu-open .menu-list li:nth-child(5) { transition-delay: .2s; }
+
+.menu-list a { transition: color .25s; }
+@media (hover: hover) { .menu-list a:hover { color: #777; } }
+
+/* ==========================================================================
+   Works
+   ========================================================================== */
+
+.works {
+  padding: 154px 19px 0 17px;
+}
+
+.works-title {
+  margin-bottom: 64px;          /* "WORKS" at 154px, images at 243px */
+  font-size: 24px;
+  text-align: center;
+}
+
+/* Filters under the title: same type as the header, the active one in a black block */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: -34px 0 64px;
+}
+.filters button {
+  padding: 5px 9px 6px;
+  white-space: nowrap;
+  transition: background .25s, color .25s;
+}
+.filters sup { margin-left: 3px; font-size: 9px; color: var(--grey); vertical-align: 5px; transition: color .25s; }
+.filters [aria-pressed="true"] { background: var(--black); color: var(--white); }
+@media (hover: hover) { .filters button:not([aria-pressed="true"]):hover { color: #777; } }
+
+/* Switching filter: the list fades out, changes, fades back in */
+.works-list { transition: opacity .3s var(--ease-out); }
+.works-list.is-switching { opacity: 0; }
+
+/* Filtered: an even grid, every picture in the same frame */
+.works-list.is-filtered {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 451px));
+  justify-content: center;
+  gap: 64px 13px;
+  align-items: start;
+}
+.works-list.is-filtered .row { display: contents; }
+.works-list.is-filtered .work[hidden] { display: none; }
+.works-list.is-filtered .media { aspect-ratio: 4 / 5; }
+.works-list.is-filtered .media--emi img { height: auto; }
+
+.row { display: grid; align-items: start; }
+
+.row--1 { grid-template-columns: 668fr 356fr 355fr; column-gap: 13px; }
+.row--2 { margin-top: 142px; }
+.row--3 { grid-template-columns: 721fr 669fr; column-gap: 14px; margin-top: 243px; }
+.row--4 { margin-top: 186px; }
+.row--5 { grid-template-columns: 669fr 721fr; column-gap: 14px; align-items: end; margin-top: 186px; }
+
+.media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--black);
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
+}
+
+@media (hover: hover) {
+  a.media:hover img { transform: scale(1.03); }
+}
+
+.media--taramelli   { aspect-ratio: 668 / 836; }
+.media--aedificante { aspect-ratio: 356 / 474; }
+.media--orama       { aspect-ratio: 1403 / 851; }
+.media--xl          { aspect-ratio: 721 / 481; }
+.media--philine     { aspect-ratio: 669 / 836; }
+.media--stone       { aspect-ratio: 1404 / 719; }
+.media--stone img   { object-position: 50% 62%; }
+.media--confine     { aspect-ratio: 669 / 836; }
+.media--prism       { aspect-ratio: 721 / 481; }
+
+/* EMI: two fanzine spreads stacked on a black card */
+.media--emi {
+  aspect-ratio: 355 / 472;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13%;
+}
+
+.media--emi img { height: auto; aspect-ratio: 262 / 186; }
+
+/* Caption: a small square, then client / category / year */
+.caption {
+  position: relative;
+  margin-top: 14px;
+  padding-left: 25px;
+  font-size: 10px;
+  line-height: 1.24;
+}
+
+.caption::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 4px;
+  width: 4px;
+  height: 4px;
+  background: var(--black);
+}
+
+/* name first in black, then the category and the year in grey */
+.caption span, .caption .c-name { display: block; }
+.caption .c-cat,
+.caption .c-year { color: var(--grey); }
+.caption .c-year { margin-top: 1.24em; }
+.caption a.c-name { transition: color .25s; }
+@media (hover: hover) { .caption a.c-name:hover { color: #777; } }
+
+/* ==========================================================================
+   Footer — two black bars
+   ========================================================================== */
+
+.site-footer {
+  display: grid;
+  grid-template-columns: 414fr 981fr;
+  column-gap: 9px;
+  margin: 240px 19px 30px 17px;
+  color: var(--grey);
+  font-weight: 400;
+  font-size: 10px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 39px;
+  padding: 0 19px 0 20px;
+  background: var(--black);
+  white-space: nowrap;
+}
+
+.bar .push { margin-right: auto; }
+.bar--right { justify-content: flex-end; gap: 26px; padding-right: 21px; }
+.bar a { transition: color .25s; }
+@media (hover: hover) { .bar a:hover { color: var(--white); } }
+
+/* P.IVA sits on the page's centre line */
+.bar--right { position: relative; }
+.bar-vat { position: absolute; left: 28.55%; transform: translateX(-50%); }
+
+/* ==========================================================================
+   Text pages — About, Design Method, Services, Policy
+   (Figma "About": framed label on the left, text on the right)
+   ========================================================================== */
+
+.page {
+  display: grid;
+  grid-template-columns: 548fr 790fr;
+  column-gap: 33px;
+  align-items: start;
+  padding: 125px 49px 0 20px;
+  min-height: calc(100vh - 160px);
+}
+
+.page-label {
+  position: sticky;
+  top: 125px;
+  display: flex;
+  align-items: flex-end;
+  height: 152px;
+  border: 1px solid var(--black);
+}
+
+.page-label h1 {
+  width: 251px;
+  max-width: 100%;
+  margin: 0 0 -1px -1px;
+  padding: 10px 15px;
+  background: var(--black);
+  color: var(--white);
+}
+
+.page-body {
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.page-body strong,
+.page-body h2,
+.page-body h3 { font-weight: 600; }
+
+.page-body p + p,
+.page-body * + h2,
+.page-body * + h3,
+.page-body h2 + p,
+.page-body ul + p { margin-top: 16px; }
+.page-body h3 + p,
+.page-body h2 + h3 { margin-top: 0; }
+.page-body * + ul { margin-top: 16px; }
+.page-body ul { list-style: none; }
+.page-body a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Long texts run in two columns */
+.page-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+  align-items: start;
+}
+
+/* About: two text blocks, the second a bit further down */
+.page-body .block-gap { margin-top: 31px; }
+
+/* ==========================================================================
+   Project pages (Figma "Work")
+   ========================================================================== */
+
+.project-title {
+  padding-top: 185px;
+  font-size: 24px;
+  text-align: center;
+}
+
+.project-intro {
+  display: grid;
+  grid-template-columns: 267fr 532fr 532fr;
+  column-gap: 26px;
+  align-items: start;
+  margin: 90px 39px 0 22px;
+  font-weight: 400;
+}
+
+.project-year {
+  padding: 9px 14px 10px;
+  background: var(--black);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.project-text p + p { margin-top: 1.042em; }
+
+/* Gallery. Every image keeps its own proportions (aspect-ratio is set inline
+   from the real file size), so nothing is ever cropped. Rows only decide
+   widths and placement. */
+.gallery { padding: 0 19px 0 37px; }
+
+.gallery .media { background: none; }
+.gallery .media img,
+.gallery .media video { height: 100%; object-fit: contain; }
+
+/* Opening image, on white */
+.g-lead { margin-top: 75px; }
+.g-lead .g-item { width: min(668px, 46.4vw); margin: 0 auto; }
+.g-lead--wide .g-item { width: 100%; }
+
+/* Two side by side, centred */
+.g-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 17px;
+  align-items: start;
+  width: 58.9%;
+  margin: 187px auto 0;
+}
+.g-pair:has(.media--landscape) { width: 100%; }
+
+/* One large, two smaller (and mirrored) */
+.g-trio {
+  display: grid;
+  grid-template-columns: 645fr 351fr 353fr;
+  column-gap: 17px;
+  align-items: start;
+  margin-top: 187px;
+}
+.g-trio-r { grid-template-columns: 351fr 353fr 645fr; align-items: end; }
+
+/* One large on one side, a small one on the far side, on the same bottom line */
+.g-offset,
+.g-offset-r {
+  display: grid;
+  align-items: end;
+  margin-top: 187px;
+}
+.g-offset   { grid-template-columns: 645fr 386fr 353fr; }
+.g-offset-r { grid-template-columns: 353fr 386fr 645fr; }
+.g-offset   .g-item:last-child,
+.g-offset-r .g-item:last-child { grid-column: 3; }
+
+/* One alone, centred */
+.g-solo { width: 38%; margin: 187px auto 0; }
+
+/* Full width, edge to edge */
+.g-full { margin: 187px -19px 0 -37px; }
+
+/* Now and then: a black band across the page with one image in the middle */
+.g-band {
+  display: flex;
+  justify-content: center;
+  margin: 187px -19px 0 -37px;
+  padding: 72px 0;
+  background: var(--black);
+}
+.g-band .g-item { width: min(560px, 39vw); }
+.g-band .g-item:has(.media--tall) { width: min(400px, 28vw); }
+
+.media--empty { background: var(--grey); }
+
+.media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-next {
+  margin: 187px 0 0;
+  text-align: center;
+  font-size: 24px;
+}
+
+.project-next a { transition: color .25s; }
+@media (hover: hover) { .project-next a:hover { color: #777; } }
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+
+/* Words rise out of a blur, one after another */
+.w { display: inline-block; }
+.js .w { opacity: 0; }
+.w.is-in { animation: word-in .9s var(--ease-out) forwards; }
+.js .w.is-done { opacity: 1; animation: none; }
+
+@keyframes word-in {
+  0%   { opacity: 0; transform: translateY(.7em); filter: blur(6px); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* Header blocks drop in after the landing lifts */
+/* (An animation rather than a transition: once it ends the clip-path is gone,
+   otherwise it would also hide the menu panel that opens below the block on mobile) */
+.js .site-header .block {
+  clip-path: inset(0 0 100% 0);
+}
+.js .is-ready .site-header .block {
+  clip-path: none;
+  animation: block-in .9s var(--ease) backwards;
+}
+.js .is-ready .site-header .block:nth-child(2) { animation-delay: .08s; }
+.js .is-ready .site-header .block:nth-child(3) { animation-delay: .16s; }
+.js .is-ready .site-header .block:nth-child(4) { animation-delay: .24s; }
+
+/* Moving between pages of the site: the header is already there, no drop-in.
+   It plays only on a reload or when arriving from outside. */
+.js.is-internal .site-header .block { clip-path: none; animation: none; }
+
+@keyframes block-in {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+/* Works appear as they scroll into view */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity 1s var(--ease-out), transform 1.2s var(--ease-out);
+  transition-delay: calc(var(--delay, 0) * 1s);
+}
+
+/* The image inside opens from the bottom like the panels */
+.js [data-reveal] .media { clip-path: inset(100% 0 0 0); }
+.js [data-reveal].is-visible .media {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.2s var(--ease);
+  transition-delay: calc(var(--delay, 0) * 1s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing { display: none; }
+  .js .w { opacity: 1; }
+  .w.is-in { animation: none; }
+  .js .site-header .block,
+  .js [data-reveal],
+  .js [data-reveal] .media { opacity: 1; transform: none; clip-path: none; }
+  .media img, .menu-plus, .menu-list li { transition: none; }
+}
+
+/* ==========================================================================
+   Mobile
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .site-header {
+    left: 16px;
+    right: 16px;
+    grid-template-columns: 1fr auto;
+    column-gap: 6px;
+  }
+
+  .block--motto,
+  .block--clock { display: none; }
+
+  .block--menu { min-width: 87px; }
+  .menu-toggle { height: 39px; padding: 0 16px; justify-content: center; text-align: center; }
+  .menu-plus { display: none; }
+
+  /* The menu opens below both blocks, full width */
+  .menu-panel {
+    position: fixed;
+    top: 85px;
+    left: 16px;
+    right: 16px;
+    background: var(--black);
+  }
+
+  .works { padding: 140px 16px 0; }
+  .works-title { margin-bottom: 40px; }
+
+  /* one line that scrolls sideways */
+  .filters {
+    justify-content: flex-start;
+    margin: -16px -16px 40px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters button:first-child { margin-left: auto; }
+  .filters button:last-child { margin-right: auto; }
+  .works-list.is-filtered { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
+
+  .row--1,
+  .row--3,
+  .row--5 { grid-template-columns: 1fr; row-gap: 48px; }
+  .row--2, .row--3, .row--4, .row--5 { margin-top: 48px; }
+
+  .site-footer {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+    margin: 120px 16px 16px;
+  }
+
+  /* Three legal items don't fit on one line at phone width: let them wrap */
+  .bar-vat { position: static; transform: none; }
+
+  /* Text pages: label on top, then the text in one column */
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+    padding: 120px 16px 0;
+    min-height: 0;
+  }
+  .page-label { position: static; height: 96px; }
+  .page-cols { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+
+  /* Project pages */
+  .project-title { padding-top: 130px; font-size: 20px; padding-inline: 16px; }
+  .project-intro {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+    margin: 40px 16px 0;
+  }
+  .project-year { justify-self: start; min-width: 50%; }
+  .gallery { padding: 0 16px; }
+  .g-pair, .g-trio, .g-offset, .g-offset-r {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+    width: auto;
+    margin-top: 16px;
+  }
+  .g-pair:has(.media--landscape) { width: auto; }
+  .g-offset .g-item:last-child,
+  .g-offset-r .g-item:last-child { grid-column: auto; }
+  .g-lead { margin-top: 40px; }
+  .g-lead .g-item { width: 100%; }
+  .g-solo { width: auto; margin-top: 16px; }
+  .g-full { margin: 16px -16px 0; }
+  .g-band { margin: 16px -16px 0; padding: 32px 16px; }
+  .g-band .g-item { width: 100%; }
+  .g-band .g-item:has(.media--tall) { width: 70%; }
+  .project-next { margin-top: 96px; font-size: 20px; }
+
+  .bar--right {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    height: auto;
+    min-height: 39px;
+    gap: 8px 20px;
+    padding: 13px 20px;
+  }
+}
+
+/* ==========================================================================
+   The ant — easter egg (assets/js/ant.js)
+   ========================================================================== */
+
+.ant {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;                    /* above the landing */
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;        /* positioned by its centre */
+  color: var(--black);
+  cursor: pointer;
+  will-change: transform;
+  touch-action: none;
+  transition: color .6s;
+}
+
+.ant svg { display: block; overflow: visible; pointer-events: none; }
+
+.ant--light { color: var(--white); }
+
+/* ==========================================================================
+   Contact page
+   ========================================================================== */
+
+.contact-list { margin-top: 48px; }
+.contact-list > div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: baseline;
+  padding: 14px 0;
+  border-top: 1px solid var(--black);
+}
+.contact-list > div:last-child { border-bottom: 1px solid var(--black); }
+.contact-list dt { font-weight: 400; }
+.contact-list dd { font-size: 24px; line-height: 1.1; font-weight: 600; }
+.page-body .contact-list a { text-decoration: none; transition: color .25s; }
+@media (hover: hover) { .page-body .contact-list a:hover { color: #777; } }
+
+@media (max-width: 767px) {
+  .contact-list > div { grid-template-columns: 1fr; row-gap: 6px; }
+  .contact-list dd { font-size: 20px; }
+}
+
+/* ==========================================================================
+   Project cover — every project opens with one image filling the screen
+   (object-position per project keeps the subject in view)
+   ========================================================================== */
+
+.project-cover {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.project-cover img,
+.project-cover video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: cover-in 1.8s var(--ease-out) both;
+}
+
+@keyframes cover-in {
+  from { transform: scale(1.06); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+.project-cover + .project-title { padding-top: 120px; }
+
+@media (max-width: 767px) {
+  .project-cover + .project-title { padding-top: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-cover img, .project-cover video { animation: none; }
+}
+
+/* ==========================================================================
+   Proposal: project page with a continuous image wall (proposta-orama.html)
+   ========================================================================== */
+
+/* Title over the cover; "difference" keeps it readable on light and dark photos */
+.pj-cover { isolation: isolate; }
+.pj-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 56px;
+  z-index: 1;
+  padding: 0 16px;
+  color: var(--white);
+  mix-blend-mode: difference;
+  font-size: clamp(28px, 4.2vw, 60px);
+  line-height: 1;
+  text-align: center;
+  animation: pj-title-in 1.4s .5s var(--ease-out) both;
+}
+@keyframes pj-title-in {
+  from { opacity: 0; transform: translateY(.6em); }
+  to   { opacity: 1; transform: none; }
+}
+
+.pj .project-intro { margin-top: 64px; }
+.pj-label { font-size: inherit; font-weight: 600; text-transform: uppercase; margin-bottom: 1em; }
+
+/* Gallery: rows of images that share one height and fill the width.
+   Each item grows in proportion to its own ratio, so nothing is cropped. */
+.gj {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 120px;
+  padding: 0 13px;
+}
+.gj-j { display: flex; gap: 13px; align-items: flex-start; width: 100%; margin-inline: auto; }
+.gj-j .g-item { flex-basis: 0; min-width: 0; }
+.gj-full { margin: 0 -13px; }
+.gj-band {
+  display: flex;
+  justify-content: center;
+  margin: 0 -13px;
+  padding: 96px 0;
+  background: var(--black);
+}
+.gj-band .g-item { flex: none !important; width: min(520px, 36vw); }
+.gj-band .g-item:has(.media--tall) { width: min(340px, 24vw); }
+/* Gallery rows: a short, quiet fade with a small lift, one row at a time
+   (the Works list keeps its opening panels) */
+.js .pj .gj [data-reveal] { transform: translateY(16px); }
+.js .pj .gj [data-reveal].is-visible {
+  transform: none;
+  transition: opacity .5s var(--ease-out), transform .6s var(--ease-out);
+  transition-delay: 0s;
+}
+.js .pj .gj [data-reveal] .media,
+.js .pj .gj [data-reveal].is-visible .media { clip-path: none; transition: none; }
+.js .pj .gj [data-reveal].is-instant { transition: none; }
+
+/* Bottom bar: project name and a way back, once past the cover */
+.pj-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 13px;
+  z-index: 40;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  width: min(440px, calc(100% - 32px));
+  padding: 9px 14px 10px;
+  background: var(--black);
+  color: var(--white);
+  transform: translate(-50%, calc(100% + 24px));
+  transition: transform .8s var(--ease);
+}
+.pj-bar.is-shown { transform: translate(-50%, 0); }
+.pj-bar span { display: block; }
+.pj-bar-cat { font-weight: 400; color: #8a8a8a; }
+.pj-bar-close { transition: color .25s; }
+@media (hover: hover) { .pj-bar-close:hover { color: #777; } }
+
+@media (max-width: 767px) {
+  .pj-title { bottom: 40px; }
+  .gj { gap: 8px; margin-top: 64px; padding: 0 8px; }
+  .gj-j { gap: 8px; }
+  .gj-full, .gj-band { margin: 0 -8px; }
+  .gj-band { padding: 48px 0; }
+  .gj-band .g-item { width: 64%; }
+  .gj-band .g-item:has(.media--tall) { width: 46%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pj-title { animation: none; }
+  .pj-bar { transition: none; }
+}
+
+/* ==========================================================================
+   Text pages: the framed label draws itself, then the tab and the text arrive
+   ========================================================================== */
+
+/* The frame is drawn as one line going round clockwise:
+   top (left to right), right side (down), bottom (right to left), left side (up) */
+.js .page-label {
+  border: 0;
+  background:
+    linear-gradient(var(--black), var(--black)) left top / 0 1px no-repeat,
+    linear-gradient(var(--black), var(--black)) right top / 1px 0 no-repeat,
+    linear-gradient(var(--black), var(--black)) right bottom / 0 1px no-repeat,
+    linear-gradient(var(--black), var(--black)) left bottom / 1px 0 no-repeat;
+  animation: frame-draw 1.3s .15s cubic-bezier(.65, 0, .35, 1) forwards;
+}
+@keyframes frame-draw {
+  0%   { background-size: 0 1px,    1px 0,    0 1px,    1px 0; }
+  40%  { background-size: 100% 1px, 1px 0,    0 1px,    1px 0; }
+  55%  { background-size: 100% 1px, 1px 100%, 0 1px,    1px 0; }
+  85%  { background-size: 100% 1px, 1px 100%, 100% 1px, 1px 0; }
+  100% { background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%; }
+}
+
+/* The black tab rises from the bottom line, its word follows */
+.js .page-label h1 {
+  margin: 0;
+  clip-path: inset(100% 0 0 0);
+  animation: tab-up .8s 1.05s var(--ease) forwards;
+}
+.js .page-label h1 span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(.6em);
+  filter: blur(4px);
+  animation: word-in .8s 1.35s var(--ease-out) forwards;
+}
+@keyframes tab-up {
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* Paragraphs come in one after another (delays are set in home.js) */
+.js .page-body [data-stagger] {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: para-in .9s var(--ease-out) forwards;
+}
+@keyframes para-in {
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .page-label { animation: none; background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%; }
+  .js .page-label h1 { animation: none; clip-path: none; }
+  .js .page-label h1 span, .js .page-body [data-stagger] { animation: none; opacity: 1; transform: none; filter: none; }
+}
+
+/* ==========================================================================
+   End of a project (page opened directly): an empty last screen, then Works
+   ========================================================================== */
+
+.pj-return { display: block; height: 100vh; height: 100svh; }
+
+/* ==========================================================================
+   Project opened from Works: a sheet that rises over the list.
+   Scrolling past its end, the sheet keeps going up and Works is right there,
+   where it was left.
+   ========================================================================== */
+
+html.is-sheet, html.is-sheet body { overflow: hidden; }
+
+.pj-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 15;                 /* under the header */
+  overflow-y: auto;
+  overscroll-behavior: none;   /* no bounce at the top that would show Works */
+  -webkit-overflow-scrolling: touch;
+  transform: translateY(100%);
+  transition: transform .9s var(--ease-scroll);
+}
+.pj-layer.is-in { transform: none; }
+.pj-layer.is-out { transform: translateY(100%); transition-duration: .7s; }
+.pj-sheet { position: relative; background: var(--white); min-height: 100vh; padding-bottom: 120px; }
+/* where overscroll can't be turned off (older iPhones) the bounce at the
+   top shows white, never the Works list underneath */
+.pj-sheet::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 100%;
+  height: 100vh;
+  background: var(--white);
+}
+.pj-gap { height: 100vh; height: 100svh; }
+
+/* Back on Works from a project: everything already in place, no entrance */
+.js.is-back [data-reveal] { opacity: 1; transform: none; transition: none; }
+
+/* ==========================================================================
+   Catch the Ant — a small game, the whole screen is the field
+   ========================================================================== */
+
+html.game-page, html.game-page body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+/* all black, the ant and the texts white */
+html.game-page, .game-page body { background: var(--black); color: var(--white); }
+.game-page .ant { color: var(--white); }
+
+.game-home {
+  position: fixed;
+  top: 20px;
+  left: 22px;
+  z-index: 50;
+  color: #8a8a8a;
+  transition: color .25s;
+}
+@media (hover: hover) { .game-home:hover { color: var(--white); } }
+.game-page body { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+
+.game {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 20px 90px;
+  text-align: center;
+}
+
+.game-intro, .game-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  max-width: 420px;
+}
+.game-intro[hidden], .game-end[hidden] { display: none; }
+.game-intro p { font-weight: 400; line-height: 16px; color: #8a8a8a; }
+
+/* same size as "WORKS" on the homepage */
+.game-title { font-size: 24px; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+.game-result { font-size: 24px; line-height: 1.1; }
+
+.game-start {
+  margin-top: 6px;
+  padding: 9px 22px 10px;
+  background: var(--white);
+  color: var(--black);
+  transition: background .25s;
+}
+@media (hover: hover) { .game-start:hover { background: var(--grey); } }
+
+.game-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 13px;
+  z-index: 40;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  width: min(440px, calc(100% - 32px));
+  padding: 9px 14px 10px;
+  border-top: 1px solid #333;
+  color: var(--white);
+  transform: translateX(-50%);
+}
+.game-bar b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.game-bar span { color: #8a8a8a; }
+.game-bar b { color: var(--white); margin-left: 4px; }
+
+/* caught: it swells a little and is gone */
+.ant--caught svg { transform: scale(1.7); opacity: 0; transition: transform .45s var(--ease-out), opacity .45s; }
+
+.game-pop {
+  position: fixed;
+  z-index: 61;
+  margin: -10px 0 0 -10px;
+  font-weight: 600;
+  pointer-events: none;
+  animation: game-pop .9s var(--ease-out) forwards;
+}
+@keyframes game-pop {
+  from { transform: translateY(0); opacity: 1; }
+  to   { transform: translateY(-40px); opacity: 0; }
+}
+
+/* Into the game: a black panel rises over the page */
+.to-black {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--black);
+  transform: translateY(100%);
+  transition: transform .75s var(--ease);
+}
+.to-black.is-in { transform: none; }
+
+/* The game page: things come in one after another */
+@keyframes game-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes game-fade { from { opacity: 0; } to { opacity: 1; } }
+.game-intro > * { animation: game-in .9s var(--ease-out) both; }
+.game-intro > :nth-child(1) { animation-delay: .15s; }
+.game-intro > :nth-child(2) { animation-delay: .3s; }
+.game-intro > :nth-child(3) { animation-delay: .45s; }
+.game-bar  { animation: game-fade .8s .6s both; }
+.game-home { animation: game-fade .8s .7s both; }
+.game-end:not([hidden]) > * { animation: game-in .7s var(--ease-out) both; }
+.game-end:not([hidden]) > :nth-child(2) { animation-delay: .12s; }
+@media (prefers-reduced-motion: reduce) {
+  .game-intro > *, .game-bar, .game-home, .game-end > * { animation: none; }
+  .to-black { display: none; }
+}
