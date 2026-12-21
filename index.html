@@ -14,11 +14,8 @@
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
   <script>(function(d){d.classList.add("js");try{var n=performance.getEntriesByType("navigation")[0],r=document.referrer;if(n&&n.type!=="reload"&&r&&new URL(r).origin===location.origin)d.classList.add("is-internal");if(location.hash.indexOf("#works")===0&&sessionStorage.getItem("works-back"))d.classList.add("is-back")}catch(e){}})(document.documentElement)</script>
-  <link rel="stylesheet" href="assets/css/home.css?v=36">
+  <link rel="stylesheet" href="assets/css/home.css?v=84">
 </head>
 <body>
   <!-- Landing (Figma "Landing Page") -->
@@ -28,7 +25,7 @@
 
   <!-- Header (Figma "Homepage", top row) -->
   <header class="site-header">
-    <a class="block block--name" href="index.html">Cosimo Miccoli
+    <a class="block block--name" href="#works">Cosimo Miccoli
 Art Direction &amp; Graphic Design</a>
     <p class="block block--motto">Design as a cultural language</p>
     <p class="block block--clock" data-clock>UTC+1 - 00:00:00</p>
@@ -65,19 +62,8 @@ Art Direction &amp; Graphic Design</a>
 
     <div class="row row--1">
       <article class="work" data-reveal data-cats="branding">
-        <a class="media media--taramelli" href="taramelli.html">
-          <img src="assets/img/home/taramelli.jpg" alt="Taramelli General Contractor – engraved metal plates" width="1440" height="1800">
-        </a>
-        <p class="caption">
-          <a class="c-name" href="taramelli.html">Taramelli General Contractor</a>
-          <span class="c-cat">Branding</span>
-          <span class="c-year">2026</span>
-        </p>
-      </article>
-
-      <article class="work" data-reveal data-cats="branding">
         <a class="media media--aedificante" href="aedificante.html">
-          <img src="assets/img/home/aedificante.jpg" alt="Aedificante Associazione – poster" width="900" height="1200">
+          <img src="assets/img/projects/aedificante/aedificante-1.jpg" alt="Aedificante Associazione – booklet held in hand" width="1500" height="2000">
         </a>
         <p class="caption">
           <a class="c-name" href="aedificante.html">Aedificante Associazione</a>
@@ -86,10 +72,20 @@ Art Direction &amp; Graphic Design</a>
         </p>
       </article>
 
+      <article class="work" data-reveal data-cats="branding">
+        <a class="media media--taramelli" href="taramelli.html">
+          <video src="assets/img/projects/taramelli/taramelli-01.mp4" width="1080" height="1350" autoplay muted loop playsinline preload="metadata" aria-label="Taramelli General Contractor – sign in the glass pavilion"></video>
+        </a>
+        <p class="caption">
+          <a class="c-name" href="taramelli.html">Taramelli General Contractor</a>
+          <span class="c-cat">Branding</span>
+          <span class="c-year">2026</span>
+        </p>
+      </article>
+
       <article class="work" data-reveal data-cats="editorial">
         <a class="media media--emi" href="emi-records.html">
-          <img src="assets/img/home/emi-001.jpg" alt="EMI Records Italy fanzine – spread 1" width="900" height="639" loading="lazy">
-          <img src="assets/img/home/emi-002.jpg" alt="EMI Records Italy fanzine – spread 2" width="900" height="637" loading="lazy">
+          <img src="assets/img/projects/emi/emi-12.jpg" alt="EMI Records Italy – fanzine held up against the sky" width="1600" height="2000" loading="lazy">
         </a>
         <p class="caption">
           <a class="c-name" href="emi-records.html">EMI Records Italy</a>
@@ -115,10 +111,10 @@ Art Direction &amp; Graphic Design</a>
     <div class="row row--3">
       <article class="work" data-reveal data-cats="visual product">
         <a class="media media--xl" href="xl-extralight.html">
-          <img src="assets/img/home/xl-extralight.jpg" alt="XL EXTRALIGHT x Sabine Marcelis, Bloom Planter – billboard" width="1800" height="1200" loading="lazy">
+          <img src="assets/img/home/xl-extralight.jpg" alt="XL EXTRALIGHT® x Sabine Marcelis, Bloom Planter – billboard" width="1800" height="1200" loading="lazy">
         </a>
         <p class="caption">
-          <a class="c-name" href="xl-extralight.html">XL EXTRALIGHT x Sabine Marcelis, Bloom Planter</a>
+          <a class="c-name" href="xl-extralight.html">XL EXTRALIGHT® x Sabine Marcelis, Bloom Planter</a>
           <span class="c-cat">Visual Identity, Packaging &amp; Product</span>
           <span class="c-year">2025</span>
         </p>
@@ -137,30 +133,6 @@ Art Direction &amp; Graphic Design</a>
     </div>
 
     <div class="row row--4">
-      <article class="work" data-reveal data-cats="editorial">
-        <a class="media media--stone" href="stone-island.html">
-          <img src="assets/img/home/stone-island.jpg" alt="Stone Island, Shin Seiki Evolution – book" width="2400" height="1600" loading="lazy">
-        </a>
-        <p class="caption">
-          <a class="c-name" href="stone-island.html">Stone Island, Shin Seiki Evolution</a>
-          <span class="c-cat">Editorial</span>
-          <span class="c-year">2022</span>
-        </p>
-      </article>
-    </div>
-
-    <div class="row row--5">
-      <article class="work" data-reveal data-cats="visual">
-        <a class="media media--confine" href="confine.html">
-          <img src="assets/img/projects/confine/confine-11.jpg" alt="Confine, Una Sola Fetta – the fanzine on the table" width="2000" height="1125" style="object-position: 46% 50%" loading="lazy">
-        </a>
-        <p class="caption">
-          <a class="c-name" href="confine.html">Confine, Una Sola Fetta</a>
-          <span class="c-cat">Visual Identity</span>
-          <span class="c-year">2025</span>
-        </p>
-      </article>
-
       <article class="work" data-reveal data-cats="branding">
         <a class="media media--prism" href="the-prism.html">
           <img src="assets/img/projects/prism/prism-03.jpg" alt="The Prism Core Center – the gallery" width="2000" height="1270" loading="lazy">
@@ -172,22 +144,67 @@ Art Direction &amp; Graphic Design</a>
         </p>
       </article>
     </div>
+
+    <div class="row row--5">
+      <article class="work" data-reveal data-cats="visual product">
+        <a class="media media--salewa" href="salewa-vinyl.html">
+          <img src="assets/img/projects/salewa/salewa-1.jpg" alt="Salewa Vinyl – the sleeve among the rocks" width="1200" height="1500" loading="lazy">
+        </a>
+        <p class="caption">
+          <a class="c-name" href="salewa-vinyl.html">Salewa Vinyl</a>
+          <span class="c-cat">Visual Identity, Packaging &amp; Product</span>
+          <span class="c-year">2026</span>
+        </p>
+      </article>
+
+      <article class="work" data-reveal data-cats="branding visual">
+        <a class="media media--scavolo" href="borgo-scavolo.html">
+          <img src="assets/img/projects/scavolo/scavolo-2.jpg" alt="Borgo Scavolo – breakfast in bed" width="1080" height="1350" loading="lazy">
+        </a>
+        <p class="caption">
+          <a class="c-name" href="borgo-scavolo.html">Borgo Scavolo</a>
+          <span class="c-cat">Branding, Visual Identity</span>
+          <span class="c-year">2025</span>
+        </p>
+      </article>
+
+      <article class="work" data-reveal data-cats="visual">
+        <a class="media media--confine" href="confine.html">
+          <img src="assets/img/projects/confine/confine-11.jpg" alt="Confine, Una Sola Fetta – the fanzine on the table" width="2000" height="1125" style="object-position: 46% 50%" loading="lazy">
+        </a>
+        <p class="caption">
+          <a class="c-name" href="confine.html">Confine, Una Sola Fetta</a>
+          <span class="c-cat">Visual Identity</span>
+          <span class="c-year">2025</span>
+        </p>
+      </article>
+    </div>
+
+    <div class="row row--6">
+      <article class="work" data-reveal data-cats="editorial">
+        <a class="media media--stone" href="stone-island.html">
+          <img src="assets/img/home/stone-island.jpg" alt="Stone Island, Shin Seiki Evolution – book" width="2400" height="1600" loading="lazy">
+        </a>
+        <p class="caption">
+          <a class="c-name" href="stone-island.html">Stone Island, Shin Seiki Evolution</a>
+          <span class="c-cat">Editorial</span>
+          <span class="c-year">2022</span>
+        </p>
+      </article>
+    </div>
     </div>
   </main>
 
   <footer class="site-footer" id="contact">
     <div class="bar">
-      <span class="push">©2026</span>
       <a href="https://www.instagram.com/cosiimo_/" target="_blank" rel="noopener">Instagram</a>
       <a href="mailto:csmiccoli@gmail.com">Email</a>
-    </div>
-    <div class="bar bar--right">
-      <span class="bar-vat">P.IVA – 03373480734</span>
-      <a href="policy.html">Cookie Policy &amp; Privacy Policy</a>
+      <span>P.IVA 03373480734</span>
+      <a class="push" href="policy.html">Cookie Policy &amp; Privacy Policy</a>
     </div>
   </footer>
 
-  <script src="assets/js/home.js?v=23"></script>
+  <script src="assets/js/home.js?v=25"></script>
   <script src="assets/js/ant.js?v=4"></script>
 </body>
 </html>

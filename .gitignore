@@ -1,0 +1,12 @@
+.DS_Store
+.claude/
+*.sb-*
+
+# Not part of the published site:
+# page generator, gallery editor and layouts
+_build/
+# images, videos and pages the site no longer uses
+_unused/
+# original project material (very large)
+Contenuti Sito/
+under-construction/
