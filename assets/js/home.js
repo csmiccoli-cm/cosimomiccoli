@@ -338,32 +338,6 @@
     });
   })();
 
-  // ---------- Project pages: scrolling past the end goes back to Works ----------
-  (function () {
-    var end = document.querySelector("[data-return]");
-    if (!end) return;
-    var gone = false, scrolled = false;
-    function update() {
-      var r = end.getBoundingClientRect();
-      var p = Math.max(0, Math.min(1, (window.innerHeight - r.top) / r.height));
-      end.style.setProperty("--p", p.toFixed(3));
-      // only after the visitor has scrolled, so a page restored at the bottom doesn't jump
-      if (p > 0.985 && scrolled && !gone) {
-        gone = true;
-        back();
-        location.href = end.getAttribute("href");
-      }
-    }
-    function back() { try { sessionStorage.setItem("works-back", "1"); } catch (e) {} }
-    // "Close" in the bottom bar goes back to the same spot too
-    var close = document.querySelector(".pj-bar-close");
-    if (close) close.addEventListener("click", back);
-    end.addEventListener("click", back);
-    window.addEventListener("scroll", function () { scrolled = true; update(); }, { passive: true });
-    window.addEventListener("pageshow", function () { gone = false; scrolled = false; update(); });
-    update();
-  })();
-
   // ---------- Works: a project opens as a sheet over the list ----------
   // Like a page laid on top: scroll it, and past its end it slides away
   // revealing Works exactly where it was. The URL changes to the project's,
@@ -383,7 +357,7 @@
       open(href, true);
     });
 
-    function open(href, push) {
+    function open(href, push, instant) {
       if (layer) return;
       homeY = window.scrollY;
       fetch(href).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (text) {
@@ -392,11 +366,11 @@
         if (!main) throw 0;
         if (push) history.pushState({ sheet: href }, "", href);
         document.title = doc.title;
-        build(main, doc.querySelector(".pj-bar"));
+        build(main, doc.querySelector(".pj-bar"), instant);
       }).catch(function () { location.href = href; });
     }
 
-    function build(main, barSrc) {
+    function build(main, barSrc, instant) {
       layer = document.createElement("div");
       layer.className = "pj-layer pj";
       var sheet = document.createElement("div");
@@ -411,7 +385,14 @@
       document.body.appendChild(layer);
       html.classList.add("is-sheet");
       layer.querySelectorAll("video").forEach(function (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
-      requestAnimationFrame(function () { requestAnimationFrame(function () { layer.classList.add("is-in"); }); });
+      if (instant) {
+        window.scrollTo(0, homeY);
+        layer.style.transition = "none";
+        layer.classList.add("is-in");
+        requestAnimationFrame(function () { requestAnimationFrame(function () { if (layer) layer.style.transition = ""; }); });
+      } else {
+        requestAnimationFrame(function () { requestAnimationFrame(function () { layer.classList.add("is-in"); }); });
+      }
 
       // images appear as they come into view, inside the sheet
       var reveals = layer.querySelectorAll("[data-reveal]");
@@ -482,8 +463,26 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && layer) history.back();
     });
-    // "Works" in the menu while a project is open
-    document.querySelectorAll('.menu-list a[href="#works"], .menu-list a[href="index.html#works"]').forEach(function (a) {
+    // A project opened from its own address is sent here (see the project
+    // pages' <head>): Works sits underneath at that project, and the project
+    // is laid on top straight away, so scrolling past its end shows Works.
+    var direct = null;
+    try { direct = sessionStorage.getItem("open-sheet"); sessionStorage.removeItem("open-sheet"); } catch (e) {}
+    if (direct && /^[\w-]+\.html$/.test(direct)) {
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      var card = works.querySelector('.work a[href="' + direct + '"]');
+      var art = card && card.closest(".work");
+      if (art && art.offsetParent) window.scrollTo(0, Math.max(0, window.scrollY + art.getBoundingClientRect().top - 120));
+      else window.scrollTo(0, window.scrollY + works.getBoundingClientRect().top - 120);
+      open(direct, true, true);
+      // the browser's own jump to #works on load must not move the list
+      // that waits under the sheet
+      var keep = function () { if (layer) window.scrollTo(0, homeY); };
+      window.addEventListener("load", function () { keep(); setTimeout(keep, 60); }, { once: true });
+    }
+
+    // "Works" in the menu, or the name block, while a project is open
+    document.querySelectorAll('.menu-list a[href="#works"], .menu-list a[href="index.html#works"], .block--name').forEach(function (a) {
       a.addEventListener("click", function (e) { if (layer) { e.preventDefault(); history.back(); } });
     });
   })();
