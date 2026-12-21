@@ -26,8 +26,15 @@
     setInterval(tick, 1000);
   })();
 
+  // The page a link points to, without folder or extension. Netlify rewrites
+  // "about.html" as "/about", so links are never compared as they are written.
+  function pageName(href) {
+    var m = /^\/?([\w-]+)(?:\.html)?$/.exec(href || "");
+    return m ? m[1] : "";
+  }
+
   // ---------- Into the game: the screen fills with black before it opens ----------
-  document.querySelectorAll('a[href="catch-the-ant.html"]').forEach(function (a) {
+  document.querySelectorAll('a[href*="catch-the-ant"]').forEach(function (a) {
     a.addEventListener("click", function (e) {
       if (reduceMotion || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
       e.preventDefault();
@@ -352,7 +359,7 @@
       var a = e.target.closest("a[href]");
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
       var href = a.getAttribute("href");
-      if (!/\.html$/.test(href) || /^(https?:)?\/\//.test(href)) return;
+      if (!pageName(href)) return;
       e.preventDefault();
       open(href, true);
     });
@@ -470,7 +477,9 @@
     try { direct = sessionStorage.getItem("open-sheet"); sessionStorage.removeItem("open-sheet"); } catch (e) {}
     if (direct && /^[\w-]+\.html$/.test(direct)) {
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-      var card = works.querySelector('.work a[href="' + direct + '"]');
+      var card = Array.prototype.find.call(works.querySelectorAll(".work a[href]"), function (a) {
+        return pageName(a.getAttribute("href")) === pageName(direct);
+      });
       var art = card && card.closest(".work");
       if (art && art.offsetParent) window.scrollTo(0, Math.max(0, window.scrollY + art.getBoundingClientRect().top - 120));
       else window.scrollTo(0, window.scrollY + works.getBoundingClientRect().top - 120);
@@ -482,7 +491,7 @@
     }
 
     // "Works" in the menu, or the name block, while a project is open
-    document.querySelectorAll('.menu-list a[href="#works"], .menu-list a[href="index.html#works"], .block--name').forEach(function (a) {
+    document.querySelectorAll('.menu-list a[href="#works"], .menu-list a[href="index.html#works"], .menu-list a[href="/#works"], .block--name').forEach(function (a) {
       a.addEventListener("click", function (e) { if (layer) { e.preventDefault(); history.back(); } });
     });
   })();
