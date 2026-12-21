@@ -1068,6 +1068,14 @@ html.is-sheet, html.is-sheet body { overflow: hidden; }
 }
 .pj-gap { height: 100vh; height: 100svh; }
 
+/* A project opened from its own address: Works lies underneath, uncovered
+   once the project has scrolled away (see home.js) */
+.pj-under { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--white); }
+.is-under body > .site-footer { display: none; }
+.is-under body > main.project { position: relative; z-index: 1; background: var(--white); min-height: 100vh; padding-bottom: 120px; }
+.is-under .pj-gap { height: 100vh; height: 100lvh; }
+.is-past .pj-bar, .is-closing .pj-bar { transform: translate(-50%, calc(100% + 24px)); }
+
 /* Back on Works from a project: everything already in place, no entrance */
 .js.is-back [data-reveal] { opacity: 1; transform: none; transition: none; }
 

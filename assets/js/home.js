@@ -470,29 +470,116 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && layer) history.back();
     });
-    // A project opened from its own address is sent here (see the project
-    // pages' <head>): Works sits underneath at that project, and the project
-    // is laid on top straight away, so scrolling past its end shows Works.
-    var direct = null;
-    try { direct = sessionStorage.getItem("open-sheet"); sessionStorage.removeItem("open-sheet"); } catch (e) {}
-    if (direct && /^[\w-]+\.html$/.test(direct)) {
-      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-      var card = Array.prototype.find.call(works.querySelectorAll(".work a[href]"), function (a) {
-        return pageName(a.getAttribute("href")) === pageName(direct);
-      });
-      var art = card && card.closest(".work");
-      if (art && art.offsetParent) window.scrollTo(0, Math.max(0, window.scrollY + art.getBoundingClientRect().top - 120));
-      else window.scrollTo(0, window.scrollY + works.getBoundingClientRect().top - 120);
-      open(direct, true, true);
-      // the browser's own jump to #works on load must not move the list
-      // that waits under the sheet
-      var keep = function () { if (layer) window.scrollTo(0, homeY); };
-      window.addEventListener("load", function () { keep(); setTimeout(keep, 60); }, { once: true });
-    }
-
     // "Works" in the menu, or the name block, while a project is open
     document.querySelectorAll('.menu-list a[href="#works"], .menu-list a[href="index.html#works"], .menu-list a[href="/#works"], .block--name').forEach(function (a) {
       a.addEventListener("click", function (e) { if (layer) { e.preventDefault(); history.back(); } });
+    });
+  })();
+
+  // ---------- A project opened from its own address (Google, a shared link) ----------
+  // A page of its own, that never sends anyone elsewhere on load. Works is laid
+  // underneath only while scrolling, so that going past the end of the project
+  // uncovers the list, like the sheet above; then the real Works takes over.
+  (function () {
+    var main = document.querySelector("body > main.project");
+    if (!main || !window.fetch || !window.DOMParser) return;
+    var html = document.documentElement;
+    var here = pageName(location.pathname.split("/").pop());
+    var under = null, loading = null, leaving = false;
+
+    function lay() {
+      if (loading) return loading;
+      loading = fetch("index.html").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (text) {
+        var works = new DOMParser().parseFromString(text, "text/html").querySelector(".works");
+        if (!works) throw 0;
+        works.querySelectorAll("[data-reveal]").forEach(function (el) { el.classList.add("is-visible", "is-instant"); });
+        // the numbers beside the filters
+        works.querySelectorAll("[data-filter]").forEach(function (b) {
+          var f = b.getAttribute("data-filter");
+          var sup = document.createElement("sup");
+          sup.textContent = works.querySelectorAll(f === "all" ? ".work" : '.work[data-cats~="' + f + '"]').length;
+          b.appendChild(sup);
+        });
+        var box = document.createElement("div");
+        box.className = "pj-under";
+        box.setAttribute("aria-hidden", "true");
+        box.inert = true;
+        box.appendChild(document.adoptNode(works));
+        var foot = document.querySelector("body > .site-footer");
+        if (foot) { foot = foot.cloneNode(true); foot.removeAttribute("id"); box.appendChild(foot); }
+        document.body.insertBefore(box, document.body.firstChild);
+        var gap = document.createElement("div");
+        gap.className = "pj-gap";
+        main.parentNode.insertBefore(gap, main.nextSibling);
+        html.classList.add("is-under");
+        box.querySelectorAll("video").forEach(function (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+        under = box;
+        place();
+      });
+      return loading;
+    }
+
+    // Works waits at this project's place in the list
+    function place() {
+      if (!under) return;
+      var card = Array.prototype.find.call(under.querySelectorAll(".work a[href]"), function (a) { return pageName(a.getAttribute("href")) === here; });
+      if (card) under.scrollTop += card.closest(".work").getBoundingClientRect().top - under.getBoundingClientRect().top - 120;
+    }
+    window.addEventListener("resize", place);
+
+    function leave() {
+      if (leaving) return;
+      leaving = true;
+      try {
+        if (under) sessionStorage.setItem("works-y", String(Math.round(under.scrollTop)));
+        else sessionStorage.removeItem("works-y");
+        sessionStorage.setItem("works-back", "1");
+        sessionStorage.setItem("works-filter", "all");
+      } catch (e) {}
+      location.replace("index.html#works");
+    }
+
+    // "Close", "Works", the name block, Escape: the project slides down
+    function close(e) {
+      if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button)) return;
+      if (e) e.preventDefault();
+      if (html.classList.contains("is-closing")) return;
+      html.classList.add("is-closing");
+      lay().then(function () {
+        if (reduceMotion) { leave(); return; }
+        // only the part on screen moves
+        main.style.clipPath = "inset(" + Math.max(0, window.scrollY - main.offsetTop) + "px 0 0 0)";
+        main.style.transition = "transform .7s cubic-bezier(.76, 0, .24, 1)";
+        void main.offsetHeight;
+        main.style.transform = "translateY(" + window.innerHeight + "px)";
+        setTimeout(leave, 720);
+      }).catch(leave);
+    }
+    document.querySelectorAll('.pj-bar-close, .block--name, .menu-list a[href="index.html#works"], .menu-list a[href="/#works"]').forEach(function (a) {
+      a.addEventListener("click", close);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+    var ticking = false;
+    function update() {
+      ticking = false;
+      if (leaving) return;
+      var y = window.scrollY, vh = window.innerHeight, total = html.scrollHeight;
+      if (!under) {
+        if (y > 0 && total - y - vh < vh * 3) lay().catch(function () {});
+        return;
+      }
+      html.classList.toggle("is-past", y > main.offsetTop + main.offsetHeight - vh - 40);
+      if (y >= total - vh - 2 && !html.classList.contains("is-closing")) leave();
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+
+    // reloaded while open over Works, then Back: the address changes but the
+    // page doesn't, so load what the address asks for
+    window.addEventListener("popstate", function () {
+      if (pageName(location.pathname.split("/").pop()) !== here) location.reload();
     });
   })();
 
